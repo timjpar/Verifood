@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeriFood — Radical Transparency for Food</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:  #1a3a2a;
+      --moss:   #2e5c3f;
+      --leaf:   #4a8c5c;
+      --lime:   #a8d44a;
+      --cream:  #f5f0e8;
+      --paper:  #ece7da;
+      --ink:    #0e1f16;
+      --warm:   #c8b89a;
+      --red:    #c0392b;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 4rem;
+      background: rgba(245,240,232,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--warm);
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 0.06em;
+      color: var(--green);
+    }
+    .nav-logo span { color: var(--lime); }
+    nav ul { list-style: none; display: flex; gap: 2.5rem; }
+    nav ul a {
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--green);
+      transition: color .2s;
+    }
+    nav ul a:hover { color: var(--leaf); }
+    .nav-cta {
+      background: var(--green); color: var(--lime) !important;
+      padding: .5rem 1.4rem; border-radius: 2px;
+    }
+    .nav-cta:hover { background: var(--moss) !important; color: var(--lime) !important; }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 6rem 4rem 6rem 5rem;
+    }
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--leaf);
+      margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: .75rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block; width: 32px; height: 1px; background: var(--leaf);
+    }
+    h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 8vw, 7.5rem);
+      line-height: .95;
+      letter-spacing: 0.02em;
+      color: var(--green);
+      margin-bottom: 2rem;
+    }
+    h1 em {
+      font-style: italic;
+      font-family: 'DM Serif Display', serif;
+      color: var(--leaf);
+    }
+    .hero-sub {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: #3a5040;
+      max-width: 440px;
+      margin-bottom: 3rem;
+    }
+    .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: .85rem 2rem;
+      border-radius: 2px;
+      transition: all .25s;
+    }
+    .btn-primary {
+      background: var(--green); color: var(--lime);
+    }
+    .btn-primary:hover { background: var(--moss); }
+    .btn-outline {
+      border: 1.5px solid var(--green); color: var(--green);
+    }
+    .btn-outline:hover { background: var(--green); color: var(--lime); }
+
+    .hero-right {
+      display: flex; align-items: center; justify-content: center;
+      background: var(--green);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-right::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 70% 40%, #2e5c3f 0%, #1a3a2a 60%, #0e1f16 100%);
+    }
+    /* Decorative grid lines */
+    .hero-right::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(168,212,74,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(168,212,74,0.06) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .phone-mockup {
+      position: relative; z-index: 2;
+      width: 220px;
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-18px); }
+    }
+    .phone-frame {
+      background: #0e1f16;
+      border: 2px solid rgba(168,212,74,0.3);
+      border-radius: 32px;
+      padding: 12px;
+      box-shadow: 0 40px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(168,212,74,0.1);
+    }
+    .phone-screen {
+      background: #f5f0e8;
+      border-radius: 22px;
+      padding: 20px 16px;
+      min-height: 380px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .scan-header {
+      text-align: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      color: var(--green);
+      letter-spacing: .06em;
+    }
+    .scan-header small {
+      display: block;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .6rem;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--leaf);
+      margin-top: 2px;
+    }
+    .qr-box {
+      background: white;
+      border: 1.5px solid var(--paper);
+      border-radius: 8px;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-rows: 1fr 1fr 1fr;
+      gap: 4px;
+      aspect-ratio: 1;
+    }
+    .qr-cell {
+      background: var(--green);
+      border-radius: 2px;
+    }
+    .qr-cell.empty { background: white; }
+    .qr-cell.corner {
+      background: transparent;
+      border: 3px solid var(--green);
+      border-radius: 4px;
+    }
+    .data-row {
+      display: flex; align-items: center; gap: 8px;
+      background: white;
+      border-radius: 6px;
+      padding: 8px 10px;
+    }
+    .data-dot {
+      width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+    }
+    .dot-green { background: #4a8c5c; }
+    .dot-lime  { background: var(--lime); }
+    .dot-red   { background: var(--red); }
+    .data-label {
+      font-size: .58rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: #888;
+    }
+    .data-val {
+      font-size: .72rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-left: auto;
+    }
+    .verified-badge {
+      background: var(--lime);
+      color: var(--green);
+      border-radius: 4px;
+      padding: 6px 10px;
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+    /* Floating labels around phone */
+    .float-label {
+      position: absolute; z-index: 3;
+      background: var(--lime);
+      color: var(--green);
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: .4rem .9rem;
+      border-radius: 2px;
+      white-space: nowrap;
+      box-shadow: 0 4px 20px rgba(0,0,0,.3);
+    }
+    .fl-1 { top: 22%; left: 5%; animation: pulse 3s ease-in-out infinite; }
+    .fl-2 { top: 55%; right: 4%; animation: pulse 3s 1s ease-in-out infinite; }
+    .fl-3 { bottom: 20%; left: 8%; animation: pulse 3s .5s ease-in-out infinite; }
+    @keyframes pulse {
+      0%,100% { opacity:.7; transform: scale(1); }
+      50%      { opacity:1;  transform: scale(1.04); }
+    }
+
+    /* ─── MARQUEE ─── */
+    .marquee-wrap {
+      background: var(--green);
+      padding: .75rem 0;
+      overflow: hidden;
+    }
+    .marquee-track {
+      display: flex;
+      gap: 3rem;
+      animation: marquee 22s linear infinite;
+      white-space: nowrap;
+    }
+    .marquee-track span {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      letter-spacing: .12em;
+      color: rgba(168,212,74,.6);
+    }
+    .marquee-track span.accent { color: var(--lime); }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ─── SECTION BASE ─── */
+    section { padding: 7rem 5rem; }
+    .section-label {
+      font-size: .72rem;
+      font-weight: 500;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--leaf);
+      margin-bottom: 1rem;
+      display: flex; align-items: center; gap: .75rem;
+    }
+    .section-label::before { content: ''; display: block; width: 24px; height: 1px; background: var(--leaf); }
+    h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.2rem, 4vw, 3.8rem);
+      line-height: 1.1;
+      color: var(--green);
+      margin-bottom: 1.5rem;
+    }
+    h2 em { color: var(--leaf); font-style: italic; }
+
+    /* ─── PROBLEM ─── */
+    .problem-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .problem-text p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: #3a5040;
+      margin-bottom: 1.5rem;
+    }
+    .stat-cluster {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .stat-card {
+      background: var(--paper);
+      border: 1px solid var(--warm);
+      border-radius: 4px;
+      padding: 2rem 1.5rem;
+    }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.5rem;
+      color: var(--green);
+      line-height: 1;
+    }
+    .stat-desc {
+      font-size: .78rem;
+      font-weight: 500;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--leaf);
+      margin-top: .5rem;
+    }
+
+    /* ─── HOW IT WORKS ─── */
+    .hiw { background: var(--green); color: var(--cream); }
+    .hiw h2 { color: var(--cream); }
+    .hiw h2 em { color: var(--lime); }
+    .hiw .section-label { color: var(--lime); }
+    .hiw .section-label::before { background: var(--lime); }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+      margin-top: 4rem;
+    }
+    .step {
+      border-top: 1px solid rgba(168,212,74,.3);
+      padding-top: 2rem;
+    }
+    .step-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 4rem;
+      color: rgba(168,212,74,.2);
+      line-height: 1;
+      margin-bottom: .5rem;
+    }
+    .step h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.4rem;
+      color: var(--lime);
+      margin-bottom: .75rem;
+    }
+    .step p {
+      font-size: .9rem;
+      line-height: 1.75;
+      color: rgba(245,240,232,.7);
+    }
+
+    /* ─── MARKET / BUSINESS ─── */
+    .biz-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .revenue-cards { display: flex; flex-direction: column; gap: 1.5rem; }
+    .rev-card {
+      background: var(--paper);
+      border: 1px solid var(--warm);
+      border-radius: 4px;
+      padding: 2rem;
+      border-left: 4px solid var(--leaf);
+    }
+    .rev-card h4 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.2rem;
+      color: var(--green);
+      margin-bottom: .5rem;
+    }
+    .rev-card p { font-size: .88rem; line-height: 1.7; color: #3a5040; }
+    .rev-badge {
+      display: inline-block;
+      background: var(--lime);
+      color: var(--green);
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: .25rem .7rem;
+      border-radius: 2px;
+      margin-top: .75rem;
+    }
+    .market-box {
+      background: var(--green);
+      border-radius: 4px;
+      padding: 3rem;
+      color: var(--cream);
+    }
+    .market-box h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.6rem;
+      color: var(--lime);
+      margin-bottom: 1.5rem;
+    }
+    .market-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 5rem;
+      color: var(--lime);
+      line-height: 1;
+    }
+    .market-sub {
+      font-size: .75rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,.6);
+      margin-bottom: 2rem;
+    }
+    .market-list { list-style: none; }
+    .market-list li {
+      font-size: .88rem;
+      line-height: 1.7;
+      color: rgba(245,240,232,.8);
+      padding: .5rem 0;
+      border-bottom: 1px solid rgba(168,212,74,.15);
+      display: flex; align-items: center; gap: .6rem;
+    }
+    .market-list li::before { content: '→'; color: var(--lime); }
+
+    /* ─── TRACTION ─── */
+    .traction { background: var(--paper); }
+    .traction-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 4rem;
+    }
+    .traction-card {
+      background: var(--cream);
+      border: 1px solid var(--warm);
+      border-radius: 4px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+    }
+    .traction-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .traction-card h4 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.1rem;
+      color: var(--green);
+      margin-bottom: .5rem;
+    }
+    .traction-card p { font-size: .85rem; line-height: 1.7; color: #3a5040; }
+
+    /* ─── ROADMAP ─── */
+    .roadmap-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 4rem;
+      position: relative;
+    }
+    .roadmap-row::before {
+      content: '';
+      position: absolute;
+      top: 28px; left: 10%; right: 10%;
+      height: 1px;
+      background: linear-gradient(90deg, var(--leaf), var(--lime), var(--leaf));
+    }
+    .rm-card {
+      background: var(--paper);
+      border: 1px solid var(--warm);
+      border-radius: 4px;
+      padding: 2rem 1.5rem;
+      position: relative;
+    }
+    .rm-year {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      color: var(--leaf);
+      letter-spacing: .08em;
+      margin-bottom: .3rem;
+    }
+    .rm-rev {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--lime);
+      background: var(--green);
+      display: inline-block;
+      padding: .2rem .6rem;
+      border-radius: 2px;
+      margin-bottom: 1rem;
+    }
+    .rm-card ul { list-style: none; }
+    .rm-card ul li {
+      font-size: .83rem;
+      line-height: 1.7;
+      color: #3a5040;
+      padding: .3rem 0;
+      border-bottom: 1px solid var(--warm);
+    }
+    .rm-card ul li:last-child { border-bottom: none; }
+
+    /* ─── TEAM ─── */
+    .team { background: var(--green); color: var(--cream); }
+    .team h2 { color: var(--cream); }
+    .team .section-label { color: var(--lime); }
+    .team .section-label::before { background: var(--lime); }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      margin-top: 4rem;
+    }
+    .team-card {
+      border: 1px solid rgba(168,212,74,.2);
+      border-radius: 4px;
+      padding: 2.5rem 2rem;
+    }
+    .team-avatar {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: var(--moss);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      color: var(--lime);
+      margin-bottom: 1.2rem;
+    }
+    .team-card h4 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.2rem;
+      color: var(--lime);
+      margin-bottom: .25rem;
+    }
+    .team-role {
+      font-size: .72rem;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,.5);
+      margin-bottom: .75rem;
+    }
+    .team-card p { font-size: .85rem; line-height: 1.7; color: rgba(245,240,232,.75); }
+
+    /* ─── CONTACT / CTA ─── */
+    .cta-section {
+      text-align: center;
+      background: var(--lime);
+      padding: 7rem 5rem;
+    }
+    .cta-section h2 {
+      color: var(--green);
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+    }
+    .cta-section p {
+      font-size: 1.05rem;
+      color: var(--moss);
+      max-width: 500px;
+      margin: 1.5rem auto 3rem;
+      line-height: 1.75;
+    }
+    .cta-section .btn-primary {
+      background: var(--green); color: var(--lime);
+      font-size: .9rem; padding: 1rem 2.5rem;
+    }
+    .cta-section .btn-primary:hover { background: var(--ink); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--ink);
+      color: rgba(245,240,232,.4);
+      padding: 3rem 5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: .06em;
+      color: var(--cream);
+    }
+    .footer-logo span { color: var(--lime); }
+    footer p { font-size: .78rem; }
+    footer a { color: var(--lime); text-decoration: none; }
+
+    /* ─── ANIMATIONS ON SCROLL ─── */
+    .fade-up {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      nav ul { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { min-height: 360px; }
+      .hero-left { padding: 4rem 2rem; }
+      section { padding: 5rem 2rem; }
+      .problem-grid, .biz-grid, .steps-grid, .traction-grid, .roadmap-row {
+        grid-template-columns: 1fr;
+      }
+      .stat-cluster { grid-template-columns: 1fr 1fr; }
+      .roadmap-row::before { display: none; }
+      .cta-section { padding: 5rem 2rem; }
+      footer { padding: 2rem; flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Veri<span>Food</span></div>
+  <ul>
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#solution">Solution</a></li>
+    <li><a href="#market">Market</a></li>
+    <li><a href="#traction">Traction</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Radical Transparency for Food</div>
+    <h1>Know <em>exactly</em> what you eat.</h1>
+    <p class="hero-sub">VeriFood puts lab-verified proof of purity and point-of-origin video directly in consumers' hands — one QR scan away, every time, at the shelf.</p>
+    <div class="btn-group">
+      <a href="#solution" class="btn btn-primary">See How It Works</a>
+      <a href="#contact" class="btn btn-outline">Get Early Access</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="float-label fl-1">✓ Lab Verified</div>
+    <div class="float-label fl-2">✓ Origin Tracked</div>
+    <div class="float-label fl-3">✓ No Greenwashing</div>
+    <div class="phone-mockup">
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <div class="scan-header">VeriFood Scan<small>Batch #GF-2026-0314</small></div>
+          <div class="qr-box">
+            <div class="qr-cell corner"></div>
+            <div class="qr-cell"></div>
+            <div class="qr-cell corner"></div>
+            <div class="qr-cell"></div>
+            <div class="qr-cell empty"></div>
+            <div class="qr-cell"></div>
+            <div class="qr-cell corner"></div>
+            <div class="qr-cell"></div>
+            <div class="qr-cell corner"></div>
+          </div>
+          <div class="data-row">
+            <div class="data-dot dot-green"></div>
+            <div>
+              <div class="data-label">Pesticide Level</div>
+              <div class="data-val">0.0 ppm ✓</div>
+            </div>
+          </div>
+          <div class="data-row">
+            <div class="data-dot dot-lime"></div>
+            <div>
+              <div class="data-label">Heavy Metals</div>
+              <div class="data-val">ND — Safe</div>
+            </div>
+          </div>
+          <div class="data-row">
+            <div class="data-dot dot-green"></div>
+            <div>
+              <div class="data-label">Origin</div>
+              <div class="data-val">Orlando, FL</div>
+            </div>
+          </div>
+          <div class="verified-badge">✓ Third-Party Verified</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="accent">Radical Transparency</span><span>·</span>
+    <span>Zero Greenwashing</span><span>·</span>
+    <span class="accent">Lab Verified</span><span>·</span>
+    <span>Point-of-Origin Proof</span><span>·</span>
+    <span class="accent">Digital Passport</span><span>·</span>
+    <span>Farm to Shelf Tracking</span><span>·</span>
+    <span class="accent">Radical Transparency</span><span>·</span>
+    <span>Zero Greenwashing</span><span>·</span>
+    <span class="accent">Lab Verified</span><span>·</span>
+    <span>Point-of-Origin Proof</span><span>·</span>
+    <span class="accent">Digital Passport</span><span>·</span>
+    <span>Farm to Shelf Tracking</span><span>·</span>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="problem-grid">
+    <div class="problem-text fade-up">
+      <div class="section-label">The Problem</div>
+      <h2>The food label is <em>broken.</em></h2>
+      <p>Words like "organic," "natural," and "sustainably sourced" have been weaponized by marketing departments. There is no instant, verifiable proof at the point of sale — just promises.</p>
+      <p>High-profile recalls, heavy metal contamination scandals, and pesticide fraud have left today's shoppers skeptical — and rightfully so. They deserve better.</p>
+    </div>
+    <div class="stat-cluster fade-up">
+      <div class="stat-card">
+        <div class="stat-num">73%</div>
+        <div class="stat-desc">of consumers distrust food label claims</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">$20B</div>
+        <div class="stat-desc">global food traceability market</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">0</div>
+        <div class="stat-desc">real-time, consumer-facing verification tools at shelf</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">+20%</div>
+        <div class="stat-desc">price premium consumers pay for verified transparency</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION / HOW IT WORKS -->
+<section id="solution" class="hiw">
+  <div class="section-label">The Solution</div>
+  <h2>One scan. <em>Total proof.</em></h2>
+  <p style="max-width:560px;line-height:1.75;color:rgba(245,240,232,.75);font-size:1rem;">VeriFood's end-to-end transparency suite connects third-party labs, farm cameras, and logistics data — and delivers all of it to the shopper in under 3 seconds.</p>
+  <div class="steps-grid">
+    <div class="step fade-up">
+      <div class="step-num">01</div>
+      <h3>Lab Testing</h3>
+      <p>Every batch undergoes independent third-party testing for pesticides, heavy metals, nutrients, and microbial safety. Reports are cryptographically sealed and linked to a unique QR code.</p>
+    </div>
+    <div class="step fade-up">
+      <div class="step-num">02</div>
+      <h3>Origin Video</h3>
+      <p>Real-time or batch-specific footage from the farm or facility is archived and linked to the product. See exactly where your food was grown and how it was handled.</p>
+    </div>
+    <div class="step fade-up">
+      <div class="step-num">03</div>
+      <h3>Digital Passport</h3>
+      <p>A full supply chain ledger — harvest date, processing location, transport route, retail entry — lives behind each QR code, giving consumers a complete journey record in seconds.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MARKET & BUSINESS MODEL -->
+<section id="market">
+  <div class="biz-grid">
+    <div class="fade-up">
+      <div class="section-label">Business Model</div>
+      <h2>Two ways to <em>win.</em></h2>
+      <div class="revenue-cards">
+        <div class="rev-card">
+          <h4>Direct-to-Consumer</h4>
+          <p>VeriFood sells its own line of high-transparency specialty goods — gourmet mushrooms, produce, and more — at a 20% price premium enabled by verified quality.</p>
+          <span class="rev-badge">DTC Revenue</span>
+        </div>
+        <div class="rev-card">
+          <h4>SaaS Platform Licensing</h4>
+          <p>Food producers pay a per-unit fee or monthly subscription to integrate our transparency platform and QR infrastructure into their existing packaging and supply chains.</p>
+          <span class="rev-badge">Recurring Revenue</span>
+        </div>
+      </div>
+    </div>
+    <div class="market-box fade-up">
+      <h3>Market Opportunity</h3>
+      <div class="market-num">$20B</div>
+      <div class="market-sub">Global Food Traceability Market</div>
+      <ul class="market-list">
+        <li>Millennials & Gen Z prioritize ethical sourcing</li>
+        <li>Health-conscious shoppers willing to pay more</li>
+        <li>Post-recall trust collapse drives demand for proof</li>
+        <li>Regulatory pressure increasing on label accuracy</li>
+        <li>Specialty grocer channel growing rapidly</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- COMPETITION -->
+<section style="background:var(--paper); padding:5rem;">
+  <div class="section-label">Competitive Advantage</div>
+  <h2>We're not a certification. <em>We're proof.</em></h2>
+  <p style="max-width:620px;line-height:1.8;color:#3a5040;font-size:1rem;margin-top:1rem;">
+    Standard certification bodies like USDA Organic and the Non-GMO Project verify processes — not individual batches, and not in real time. Logistics trackers like IBM Food Trust serve supply chain managers, not grocery shoppers. VeriFood is the first consumer-facing transparency layer that puts verifiable proof in the shopper's hand <em>at the shelf.</em>
+  </p>
+</section>
+
+<!-- TRACTION -->
+<section id="traction" class="traction">
+  <div class="section-label">Current Traction</div>
+  <h2>Early signals. <em>Real momentum.</em></h2>
+  <div class="traction-grid">
+    <div class="traction-card fade-up">
+      <div class="traction-icon">📱</div>
+      <h4>Functional MVP</h4>
+      <p>A working prototype of the scanning interface is live and undergoing testing with real products from local specialty crops.</p>
+    </div>
+    <div class="traction-card fade-up">
+      <div class="traction-icon">🎙️</div>
+      <h4>Customer Discovery</h4>
+      <p>Active interviews with grocery shoppers are refining which data points matter most — purity scores, origin video, and batch-level testing rank highest.</p>
+    </div>
+    <div class="traction-card fade-up">
+      <div class="traction-icon">🌱</div>
+      <h4>Prototype Partners</h4>
+      <p>Prototyping underway with local specialty producers to build the first retail-ready packaging integrations for Q2 2027 launch.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+  <div class="section-label">Financial Roadmap</div>
+  <h2>Built to <em>scale.</em></h2>
+  <div class="roadmap-row">
+    <div class="rm-card fade-up">
+      <div class="rm-year">Year 1 — 2026</div>
+      <div class="rm-rev">$50K Revenue</div>
+      <ul>
+        <li>Complete platform beta</li>
+        <li>Secure 3 pilot partner brands</li>
+        <li>Finalize first lab partnership (Q4)</li>
+        <li>Customer discovery & iteration</li>
+      </ul>
+    </div>
+    <div class="rm-card fade-up">
+      <div class="rm-year">Year 2 — 2027</div>
+      <div class="rm-rev">$250K Revenue</div>
+      <ul>
+        <li>Scale to 15 partner brands</li>
+        <li>Launch proprietary product line</li>
+        <li>Enter regional health food chains</li>
+        <li>First retail-ready packaging (Q2)</li>
+      </ul>
+    </div>
+    <div class="rm-card fade-up">
+      <div class="rm-year">Year 3 — 2028</div>
+      <div class="rm-rev">$1M+ Revenue</div>
+      <ul>
+        <li>Full lab-to-QR pipeline automation</li>
+        <li>National expansion</li>
+        <li>SaaS platform at scale</li>
+        <li>Category leadership position</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team" class="team">
+  <div class="section-label">The Team</div>
+  <h2>Built by believers <em>in better food.</em></h2>
+  <div class="team-grid">
+    <div class="team-card fade-up">
+      <div class="team-avatar">TP</div>
+      <h4>Timothy Parsons</h4>
+      <div class="team-role">Founder & CEO · Business Management, UCF</div>
+      <p>Driving VeriFood's vision to eliminate food-washing through radical transparency. Overseeing strategy, partnerships, and go-to-market execution.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contact" class="cta-section">
+  <h2>Ready to verify your food?</h2>
+  <p>Join the waitlist to be first in line when VeriFood launches — or reach out to explore a partnership.</p>
+  <a href="mailto:timmyjparsons@gmail.com" class="btn btn-primary">Get In Touch →</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Veri<span>Food</span></div>
+  <p>© 2026 VeriFood. All rights reserved. &nbsp;·&nbsp; <a href="mailto:timmyjparsons@gmail.com">timmyjparsons@gmail.com</a></p>
+</footer>
+
+<script>
+  // Scroll-triggered fade-up
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
